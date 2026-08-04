@@ -1,0 +1,999 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.Trx_ID }}",
+              "operation": "isEmpty"
+            }
+          ]
+        }
+      },
+      "id": "c28e8c94-502b-42c3-94f4-d96a1b0c0afb",
+      "name": "Is Half-Baked?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1651048105,
+          "mode": "list",
+          "cachedResultName": "tbl_Clean_Transactions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=1651048105"
+        },
+        "options": {}
+      },
+      "id": "847c754e-8a9c-49d8-9aa6-b8494095bdb4",
+      "name": "Lookup tbl_Clean",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -2720,
+        320
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1651048105,
+          "mode": "list",
+          "cachedResultName": "tbl_Clean_Transactions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=1651048105"
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "Trx_ID",
+              "fieldValue": "={{ $('Data Prep & ID Gen').item.json.Trx_ID }}"
+            },
+            {
+              "fieldId": "Sub_ID",
+              "fieldValue": "={{ $('Data Prep & ID Gen').item.json.Sub_ID }}"
+            },
+            {
+              "fieldId": "Event_ID",
+              "fieldValue": "={{ $('Lookup tbl_Events').item.json.Event_ID }}"
+            },
+            {
+              "fieldId": "Volunteer_ID",
+              "fieldValue": "={{ $('Lookup tbl_Volunteers').item.json.Volunteer_ID }}"
+            },
+            {
+              "fieldId": "Item_ID",
+              "fieldValue": "={{ $('Lookup tbl_Waste_Items').item.json.Item_ID }}"
+            },
+            {
+              "fieldId": "Event_Name",
+              "fieldValue": "={{ $json.Event_Name }}"
+            },
+            {
+              "fieldId": "Item_Name",
+              "fieldValue": "={{ $json.Item_Name }}"
+            },
+            {
+              "fieldId": "Nama_Relawan",
+              "fieldValue": "={{ $json.Nama_Relawan }}"
+            },
+            {
+              "fieldId": "Kategori_Makro",
+              "fieldValue": "={{ $json.Kategori_Makro }}"
+            },
+            {
+              "fieldId": "GRI_306_Tag",
+              "fieldValue": "={{ $json.GRI_306_Tag }}"
+            },
+            {
+              "fieldId": "Timestamp",
+              "fieldValue": "={{ $('Webhook Trigger').item.json.body.Form_Timestamp.replace('T', ' ') }}"
+            },
+            {
+              "fieldId": "Berat_Clean_kg",
+              "fieldValue": "={{ $json.Berat_Clean_kg }}"
+            },
+            {
+              "fieldId": "Berat_kg",
+              "fieldValue": "={{ $json.Berat_kg }}"
+            },
+            {
+              "fieldId": "Emisi_CO2e_kg",
+              "fieldValue": "={{ $json.Emisi_CO2e_kg }}"
+            },
+            {
+              "fieldId": "Pohon_Equiv_50yr",
+              "fieldValue": "={{ $json.Pohon_Equiv_50yr }}"
+            },
+            {
+              "fieldId": "Status",
+              "fieldValue": "={{ $json.Status }}"
+            },
+            {
+              "fieldId": "Error_Log",
+              "fieldValue": "={{ $json.Error_Log }}"
+            },
+            {
+              "fieldId": "Evidence_Photo_URL",
+              "fieldValue": "==HYPERLINK(\"https://drive.google.com/file/d/{{ $('Webhook Trigger').item.json.body.Evidence_Photo_URL }}/view\"; \"Lihat Foto\")"
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "75c34d26-4912-4874-bcb4-c8fb1b47b06b",
+      "name": "Insert tbl_Clean",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -1728,
+        -32
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Status",
+              "value": "FLAGGED"
+            },
+            {
+              "name": "Error_Log",
+              "value": "EXCEEDS_MATERIAL_THRESHOLD"
+            },
+            {
+              "name": "Event_Name",
+              "value": "={{ $('Lookup tbl_Events').item.json.Event_Name }}"
+            },
+            {
+              "name": "Item_Name",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.Item_Name }}"
+            },
+            {
+              "name": "Nama_Relawan",
+              "value": "={{ $('Lookup tbl_Volunteers').item.json.Full_Name }}"
+            },
+            {
+              "name": "Kategori_Makro",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.Kategori_Makro }}"
+            },
+            {
+              "name": "GRI_306_Tag",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.GRI_306_Tag }}"
+            }
+          ],
+          "number": [
+            {
+              "name": "Berat_Clean_kg",
+              "value": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}"
+            },
+            {
+              "name": "Berat_kg",
+              "value": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}"
+            },
+            {
+              "name": "Emisi_CO2e_kg"
+            },
+            {
+              "name": "Pohon_Equiv_50yr"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fd1ebaae-3a6a-4f74-b5b4-1bb7a56ff4f2",
+      "name": "Set FLAGGED",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -1920,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Status",
+              "value": "APPROVED"
+            },
+            {
+              "name": "Error_Log"
+            },
+            {
+              "name": "Event_Name",
+              "value": "={{ $('Lookup tbl_Events').item.json.Event_Name }}"
+            },
+            {
+              "name": "Item_Name",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.Item_Name }}"
+            },
+            {
+              "name": "Nama_Relawan",
+              "value": "={{ $('Lookup tbl_Volunteers').item.json.Full_Name }}"
+            },
+            {
+              "name": "Kategori_Makro",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.Kategori_Makro }}"
+            },
+            {
+              "name": "GRI_306_Tag",
+              "value": "={{ $('Lookup tbl_Waste_Items').item.json.GRI_306_Tag }}"
+            }
+          ],
+          "number": [
+            {
+              "name": "Berat_Clean_kg",
+              "value": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}"
+            },
+            {
+              "name": "Berat_kg",
+              "value": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}"
+            },
+            {
+              "name": "Emisi_CO2e_kg",
+              "value": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format * $json.EF_kgCO2e_per_kg }}"
+            },
+            {
+              "name": "Pohon_Equiv_50yr",
+              "value": "={{ parseFloat($json.Konversi_Pohon_per_kg) > 0 ? parseFloat(($('Data Prep & ID Gen').item.json.Berat_Clean_Format * $json.EF_kgCO2e_per_kg) / $json.Konversi_Pohon_per_kg).toFixed(2) : 0 }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75bf5663-bcb2-42b1-94ba-f40df84f621c",
+      "name": "Set APPROVED",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -1920,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}",
+              "operation": "smallerEqual",
+              "value2": "={{ (parseFloat($('Lookup tbl_Events').item.json.Volume_Wadah_Liter) * parseFloat($('Lookup tbl_Waste_Items').item.json.Density_kg_m3)) / 1000 }}"
+            }
+          ]
+        }
+      },
+      "id": "5286a45d-5b95-409a-bfe6-d30211e4b24e",
+      "name": "Is Within Threshold?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -2128,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 786999056,
+          "mode": "list",
+          "cachedResultName": "tbl_Waste_Factors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=786999056"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Item_ID",
+              "lookupValue": "={{ $('Lookup tbl_Waste_Items').item.json.Item_ID }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "05ff69ad-358c-43e2-93db-0bf0a7ff6dbb",
+      "name": "Lookup tbl_Waste_Factors",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -2320,
+        -32
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 480581711,
+          "mode": "list",
+          "cachedResultName": "tbl_Raw_Submissions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=480581711"
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "Sub_ID",
+              "fieldValue": "={{ $('Data Prep & ID Gen').item.json.Sub_ID }}"
+            },
+            {
+              "fieldId": "Timestamp",
+              "fieldValue": "={{ $('Webhook Trigger').item.json.body.Form_Timestamp }}"
+            },
+            {
+              "fieldId": "Event_ID",
+              "fieldValue": "={{ $('Lookup tbl_Events').item.json.Event_ID }}"
+            },
+            {
+              "fieldId": "Volunteer_ID",
+              "fieldValue": "={{ $('Lookup tbl_Volunteers').item.json.Volunteer_ID }}"
+            },
+            {
+              "fieldId": "Item_ID",
+              "fieldValue": "={{ $('Lookup tbl_Waste_Items').item.json.Item_ID }}"
+            },
+            {
+              "fieldId": "Berat_Raw_kg",
+              "fieldValue": "={{ $('Data Prep & ID Gen').item.json.Berat_Clean_Format }}"
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "acf91a4a-a4ed-435e-8871-400ae66bb56c",
+      "name": "Insert tbl_Raw",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -2528,
+        -32
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.Sub_ID }}",
+              "operation": "isEmpty"
+            }
+          ]
+        }
+      },
+      "id": "066a841d-c9e4-49c0-b5f7-702cebc483b8",
+      "name": "Is New Raw?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -2720,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 480581711,
+          "mode": "list",
+          "cachedResultName": "tbl_Raw_Submissions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=480581711"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Sub_ID",
+              "lookupValue": "={{ $('Webhook Trigger').item.json.body.Submission_Key }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2b290d3-5743-4607-a856-d77285011232",
+      "name": "Lookup tbl_Raw",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -2928,
+        96
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 550092930,
+          "mode": "list",
+          "cachedResultName": "tbl_Waste_Items",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=550092930"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Item_Name",
+              "lookupValue": "={{ $('Webhook Trigger').item.json.body.Form_Item_Name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "38bde6d7-7752-4b37-a22c-d02495a693d3",
+      "name": "Lookup tbl_Waste_Items",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -3328,
+        96
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1376989037,
+          "mode": "list",
+          "cachedResultName": "tbl_Volunteers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=1376989037"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Full_Name",
+              "lookupValue": "={{ $('Webhook Trigger').item.json.body.Form_Nama_Relawan }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "77ac05bc-d24e-47e9-8efa-fc9d96f391f5",
+      "name": "Lookup tbl_Volunteers",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -3520,
+        96
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw",
+          "mode": "list",
+          "cachedResultName": "Wastehub_Master_Database_Event",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 152032237,
+          "mode": "list",
+          "cachedResultName": "tbl_Events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GmG0x8uUsEgXKnvR1u0r0dsSBSKLbpKjlU6oqyHWRIw/edit#gid=152032237"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Event_Name",
+              "lookupValue": "={{ $('Webhook Trigger').item.json.body.Form_Event_Name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "33313402-69d4-43ae-921a-322ce75a415b",
+      "name": "Lookup tbl_Events",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -3728,
+        96
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Received_At",
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "name": "Sub_ID",
+              "value": "=R_{{ $('Lookup tbl_Events').item.json.Event_ID }}_{{ $execution.id }}"
+            },
+            {
+              "name": "Trx_ID",
+              "value": "=T_{{ $('Lookup tbl_Events').item.json.Event_ID }}_{{ $execution.id }}"
+            },
+            {
+              "name": "Berat_Clean_Format",
+              "value": "={{ parseFloat($('Webhook Trigger').item.json.body.Berat_Raw.toString().replace(',', '.')) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "26f5e718-739d-4774-842d-a8eed617566e",
+      "name": "Data Prep & ID Gen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -3120,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wastehub-inbound",
+        "options": {}
+      },
+      "id": "43340e72-3d04-4a3e-8c5d-32ad1fa6e46f",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -3920,
+        96
+      ],
+      "webhookId": "f8f459fe-6340-4172-b4be-e96890f7a625"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.Status }}",
+              "value2": "APPROVED"
+            }
+          ]
+        }
+      },
+      "id": "9425fa2e-94c1-4935-b7f0-993fc85a0c0f",
+      "name": "Check Routing Status1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -1488,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Lookup tbl_Events').item.json.Client_SpreadsheetID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "VIEW_Client_Transactions",
+          "mode": "name"
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "Trx_ID",
+              "fieldValue": "={{ $('Data Prep & ID Gen').item.json.Trx_ID }}"
+            },
+            {
+              "fieldId": "Timestamp",
+              "fieldValue": "={{ $('Webhook Trigger').item.json.body.Form_Timestamp.replace('T', ' ') }}"
+            },
+            {
+              "fieldId": "Event_Name",
+              "fieldValue": "={{ $json.Event_Name }}"
+            },
+            {
+              "fieldId": "Item_Name",
+              "fieldValue": "={{ $json.Item_Name }}"
+            },
+            {
+              "fieldId": "Nama_Relawan",
+              "fieldValue": "={{ $json.Nama_Relawan }}"
+            },
+            {
+              "fieldId": "Kategori_Makro",
+              "fieldValue": "={{ $json.Kategori_Makro }}"
+            },
+            {
+              "fieldId": "GRI_306_Tag",
+              "fieldValue": "={{ $json.GRI_306_Tag }}"
+            },
+            {
+              "fieldId": "Berat_Clean_kg",
+              "fieldValue": "={{ $json.Berat_Clean_kg }}"
+            },
+            {
+              "fieldId": "Berat_kg",
+              "fieldValue": "={{ $json.Berat_kg }}"
+            },
+            {
+              "fieldId": "Emisi_CO2e_kg",
+              "fieldValue": "={{ $json.Emisi_CO2e_kg }}"
+            },
+            {
+              "fieldId": "Pohon_Equiv_50yr",
+              "fieldValue": "={{ $json.Pohon_Equiv_50yr }}"
+            },
+            {
+              "fieldId": "Diversion_Rate_pct",
+              "fieldValue": "={{ $('Lookup tbl_Waste_Factors').item.json.Diversion_Rate_pct }}"
+            },
+            {
+              "fieldId": "Evidence_Photo_URL",
+              "fieldValue": "={{ $json.Evidence_Photo_URL }}"
+            },
+            {
+              "fieldId": "Status",
+              "fieldValue": "={{ $json.Status }}"
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "e6f3162b-eca3-4757-9293-84df546d770b",
+      "name": "Push Client Sheet (Cara 3)1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        -1232,
+        -160
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "m2G29zqVyZ848gB4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f59f6c0d-8b9c-4922-8d99-13fb8cb80827",
+      "name": "Response Success1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        -16
+      ]
+    }
+  ],
+  "connections": {
+    "Is Half-Baked?": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Waste_Factors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Clean": {
+      "main": [
+        [
+          {
+            "node": "Is Half-Baked?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert tbl_Clean": {
+      "main": [
+        [
+          {
+            "node": "Check Routing Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set FLAGGED": {
+      "main": [
+        [
+          {
+            "node": "Insert tbl_Clean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set APPROVED": {
+      "main": [
+        [
+          {
+            "node": "Insert tbl_Clean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Within Threshold?": {
+      "main": [
+        [
+          {
+            "node": "Set APPROVED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set FLAGGED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Waste_Factors": {
+      "main": [
+        [
+          {
+            "node": "Is Within Threshold?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert tbl_Raw": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Waste_Factors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is New Raw?": {
+      "main": [
+        [
+          {
+            "node": "Insert tbl_Raw",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup tbl_Clean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Raw": {
+      "main": [
+        [
+          {
+            "node": "Is New Raw?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Waste_Items": {
+      "main": [
+        [
+          {
+            "node": "Data Prep & ID Gen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Volunteers": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Waste_Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup tbl_Events": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Volunteers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Prep & ID Gen": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Raw",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Lookup tbl_Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Routing Status1": {
+      "main": [
+        [
+          {
+            "node": "Push Client Sheet (Cara 3)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Response Success1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Push Client Sheet (Cara 3)1": {
+      "main": [
+        [
+          {
+            "node": "Response Success1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ec226219823c3371732346d81794879b9810dba6f91827b0fe1ec1a06aa343a9"
+  }
+}
